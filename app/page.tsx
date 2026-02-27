@@ -1,65 +1,107 @@
+import AnimatedComp from "@/components/animation/AnimateComp";
+import AnimateText from "@/components/animation/AnimateText";
+import Button from "@/components/global/Button";
+import Container from "@/components/global/Container";
+import FreshComp from "@/components/welcome/FreshComp";
 import Image from "next/image";
 
-export default function Home() {
+export default function Welcome() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+    <main className="xl:grid xl:grid-cols-2 place-content-start ">
+      <div className=" hidden xl:flex">
+        <AnimatedComp variant="blurIn" duration={0.8}>
+          <Image
+            src={"/welcomePage/welcomePage-image.png"}
+            alt="welcome page image"
+            width={700}
+            height={500}
+            loading="eager"
+            className="w-full h-auto "
+          />
+        </AnimatedComp>
+      </div>
+      <Container className="mb-10 xl:mb-0 xl:w-9/12 xl:max-w-3xl ">
+        <section className="">
+          <AnimatedComp variant="blurIn" duration={0.8}>
             <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+              src={"/welcomePage/welcome-mobile-image.png"}
+              alt="welcome page image"
+              width={300}
+              height={500}
+              loading="eager"
+              className=" xl:hidden mt-5 w-full h-auto"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          </AnimatedComp>
+        </section>
+        <section>
+          <AnimatedComp variant="slideUpBlur" duration={1.2}>
+            <div className="xl:mt-5 xl:mb-32 xl:flex xl:justify-between items-center">
+              <h1 className="text-4xl xl:text-[40px] font-island-moments font-normal text-primary-orange hidden xl:flex ">
+                Chuks Kitchen
+              </h1>
+              <div className=" flex justify-end xl:justify-normal">
+                <AnimatedComp hover="grow">
+                  <Button
+                    page="/signin"
+                    text="Sign in"
+                    className="h-11 xl:h-12.5 w-27 xl:w-38 rounded-md border-2 mt-6 xl:mt-0 font-inter text-primary-blue border-primary-blue bg-transparent "
+                  />
+                </AnimatedComp>
+              </div>
+            </div>
+            <div>
+              <h1 className="text-4xl mt-10 text-center font-island-moments font-normal text-primary-orange xl:hidden ">
+                Chuks Kitchen
+              </h1>
+              <AnimatedComp variant="blurIn" delay={0.6}>
+                <h2 className="text-[32px] mt-1 font-inter text-primary-black font-bold ">
+                  Your Authentic Taste of Nigeria
+                </h2>
+              </AnimatedComp>
+              <AnimateText
+                as={"p"}
+                text="Experience homemade flavors delivered fresh to your desk or
+                home. We bring the rich culinary heritage of Nigeria right to
+                your doorstep."
+                speed={20}
+                className="text-base h-17 xl:h-18.5 mt-2 xl:mt-3.5 leading-5 xl:leading-6 font-inter text-primary-black font-normal xl:font-medium"
+              />
+              <div className="mt-5 xl:mt-10 grid grid-cols-1 xl:grid-cols-2 gap-3">
+                <FreshComp text="Freshly Prepared" />
+                <FreshComp text="Support Local Business" />
+                <FreshComp text="Fast & Reliable Delivery" />
+              </div>
+              <div className="mt-10 flex flex-col gap-3 xl:gap-8">
+                <AnimatedComp hover="grow">
+                  <Button
+                    page="/main/explore"
+                    text="Start Your Order"
+                    className=" "
+                  />
+                </AnimatedComp>
+                <AnimatedComp hover="grow">
+                  <Button
+                    page="/main/home"
+                    text="Learn More About us"
+                    className="  text-primary-blue bg-transparent border-primary-blue border-2 "
+                  />
+                </AnimatedComp>
+              </div>
+            </div>
+            <div className="hidden xl:flex justify-center gap-5 mt-44 ">
+              <p className=" text-sm text-primary-black font-medium font-inter cursor-pointer hover:underline">
+                © 2024 Chuks Kitchen.
+              </p>
+              <p className=" text-sm text-soft-blue font-medium font-inter cursor-pointer hover:underline">
+                Privacy Policy
+              </p>
+              <p className=" text-sm text-soft-blue font-medium font-inter cursor-pointer hover:underline">
+                Terms of Service
+              </p>
+            </div>
+          </AnimatedComp>
+        </section>
+      </Container>
+    </main>
   );
 }
