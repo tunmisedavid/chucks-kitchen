@@ -4,6 +4,7 @@ Overview
 
 This project is built using the Next.js 15 App Router architecture. It focuses on a modular, scalable structure where logic is separated into specialized layers to ensure maintainability and ease of debugging.
 
+ ### Live demo: https://chucks-kitchenapp.netlify.app/
  ### title: "Chuks Kitchen – Simple & Fast Online Food Ordering",
  #### description:
     " Order your favorite meals from Chuks Kitchen through our easy-to-use online platform. Register, browse delicious meals, place orders, and track your activity seamlessly with our user-friendly interface. Experience the convenience of online food ordering with Chuks Kitchen today!",
