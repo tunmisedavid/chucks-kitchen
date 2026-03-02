@@ -28,7 +28,7 @@ const CardTwo = ({
           <p className="text-2xl font-inter font-semibold text-primary-black">
             {heading}
           </p>
-          <p className="text-base font-inter font-medium text-primary-black">
+          <p className="text-base h-20 font-inter font-medium text-primary-black">
             {text}
           </p>
         </div>

@@ -31,10 +31,12 @@ const page = () => {
           <p className="text-base xl:text-3xl font-inter font-medium">
             Handcrafted with passion, delivered with care.
           </p>
-          <Button
-            text="Discover what’s new"
-            className="text-base w-50 h-12 font-inter font-semibold"
-          />
+          <AnimatedComp hover="grow" className="w-fit">
+            <Button
+              text="Discover what’s new"
+              className="text-base w-50 h-12 font-inter font-semibold"
+            />
+          </AnimatedComp>
         </Container>
       </section>
       <main className="bg-soft-gray">
@@ -159,7 +161,7 @@ const page = () => {
           </AnimatedComp>
         </Container>
         <div className="relative">
-          <AnimatedComp variant="zoomIn" duration={0.8}>
+          <AnimatedComp variant="blurIn" duration={0.8}>
             <Image
               src={"/home/home-beans.png"}
               alt="beans"
@@ -181,7 +183,9 @@ const page = () => {
               </p>
               <p className="text-xl xl:text-2xl font-semibold">offer!</p>
             </div>
-            <Button text="Discover what’s new" className="h-12 w-60" />
+            <AnimatedComp hover="grow" className="w-fit">
+              <Button text="Discover what’s new" className="h-12 w-60" />
+            </AnimatedComp>
           </Container>
         </div>
       </main>

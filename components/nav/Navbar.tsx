@@ -18,7 +18,7 @@ const Navbar = () => {
   ];
 
   return (
-    <nav className="h-10 xl:h-18 ">
+    <nav className="h-10 bg-white fixed left-0 right-0 top-0 xl:h-18 z-20  ">
       <Container className="flex justify-between items-center h-full  ">
         <Link
           href={"/main/home"}
@@ -40,7 +40,7 @@ const Navbar = () => {
             </Link>
           ))}
         </div>
-        <AnimatedComp hover="shrink" duration={1.2}>
+        <AnimatedComp className="" hover="shrink" duration={1.2}>
           <Button
             page="/signin"
             text="Login"

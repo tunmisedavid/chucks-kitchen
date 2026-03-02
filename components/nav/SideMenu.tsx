@@ -23,9 +23,12 @@ const SideMenu = ({
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
-      <SheetTrigger asChild>
+      <SheetTrigger
+        className="absolute right-4 top-1/2 -translate-y-1/2"
+        asChild
+      >
         <Button variant={"ghost"} size={"icon"}>
-          <IoMenu className="text-black w-6 h-6 cursor-pointer" />
+          <IoMenu className=" text-black w-6 h-6 cursor-pointer" />
         </Button>
       </SheetTrigger>
       <SheetContent>
